@@ -1,0 +1,350 @@
+/* ============ Beast Linq — стилі ============ */
+
+/* 1. Палітра й шрифти: кольори взято з арту (три стартери + кристали) */
+:root {
+  --night: #0b1522;
+  --panel: rgba(13, 27, 43, 0.82);
+  --panel-edge: rgba(255, 255, 255, 0.09);
+  --text: #e4edf6;
+  --text-soft: #a9bccd;
+  --heading: #ffffff;
+
+  --water: #4fd3e8;   /* Drippy */
+  --fire: #e2602f;    /* Flaminny */
+  --grass: #3fbf35;   /* Mossling */
+
+  --font-body: "Nunito", ui-rounded, "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-head: "Baloo 2", "Nunito", ui-rounded, "Trebuchet MS", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* 2. Фон: нічне небо + три м'які сяйва кольорів стартерів + ледь помітна кристалічна сітка */
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  background-color: var(--night);
+  background-image:
+    radial-gradient(900px 520px at 8% -8%, rgba(79, 211, 232, 0.22), transparent 62%),
+    radial-gradient(780px 520px at 100% 4%, rgba(226, 96, 47, 0.16), transparent 62%),
+    radial-gradient(900px 620px at 50% 112%, rgba(63, 191, 53, 0.16), transparent 62%),
+    linear-gradient(60deg, rgba(255,255,255,0.035) 25%, transparent 25.5%, transparent 75%, rgba(255,255,255,0.035) 75.5%),
+    linear-gradient(120deg, rgba(255,255,255,0.035) 25%, transparent 25.5%, transparent 75%, rgba(255,255,255,0.035) 75.5%);
+  background-size: auto, auto, auto, 110px 190px, 110px 190px;
+  background-attachment: fixed;
+}
+
+/* 3. Каркас сторінки: header / ліва колонка / центр / права колонка / footer */
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+  display: grid;
+  gap: 22px;
+  grid-template-columns: 220px minmax(0, 1fr) 230px;
+  grid-template-areas:
+    "head head head"
+    "nav nav nav"
+    "left main right"
+    "foot foot foot";
+}
+.site-header { grid-area: head; }
+.main-nav    { grid-area: nav; }
+.side-left   { grid-area: left; }
+.content     { grid-area: main; }
+.side-right  { grid-area: right; }
+.site-footer { grid-area: foot; }
+
+/* 4. Верхній колонтитул з кристалом-логотипом */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 26px 32px;
+  border-radius: 26px;
+  background:
+    linear-gradient(100deg, rgba(79,211,232,0.18), rgba(13,27,43,0.85) 45%, rgba(226,96,47,0.14));
+  border: 1px solid var(--panel-edge);
+}
+.logo {
+  flex: none;
+  width: 58px;
+  height: 70px;
+  clip-path: polygon(50% 0, 100% 32%, 82% 100%, 18% 100%, 0 32%);
+  background: linear-gradient(135deg, #d7fbff 0%, #43cde3 42%, #0b7f99 100%);
+  filter: drop-shadow(0 0 14px rgba(79, 211, 232, 0.55));
+}
+.brand {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--heading);
+}
+.tagline {
+  margin: 6px 0 0;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+}
+.site-header .brand-text { display: block; }
+
+/* 5. Бічні колонки */
+.side {
+  align-self: start;
+  padding: 20px 18px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+}
+.side h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  color: var(--heading);
+}
+.side ul { margin: 0; padding: 0; list-style: none; }
+/* ===== Горизонтальне меню ===== */
+.main-nav ul {
+  list-style: none;          /* 1. прибираємо маркери */
+  margin: 0;
+  padding: 0;
+  display: flex;             /* 2. елементи в один горизонтальний ряд */
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.main-nav {
+  padding: 10px;
+  border-radius: 20px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+}
+.main-nav a {
+  display: block;
+  padding: 10px 22px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+/* 3. зміна кольору фону при наведенні й натисканні */
+.main-nav a:hover  { background-color: #1f7f93; color: #fff; }
+.main-nav a:active { background-color: var(--fire); color: #fff; }
+.main-nav a[aria-current="page"] { background-color: #17596a; color: #fff; }
+
+.mini-starters li { border-left: 3px solid var(--c); padding: 7px 0 7px 14px; }
+.mini-starters li + li { margin-top: 6px; }
+.mini-starters a { color: var(--c); font-weight: 800; text-decoration: none; }
+.mini-starters a:hover { text-decoration: underline; }
+.side li:not([class]) {
+  padding: 7px 0 7px 14px;
+  border-left: 3px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-soft);
+}
+.side li:not([class]):nth-child(3n + 1) { border-left-color: var(--water); }
+.side li:not([class]):nth-child(3n + 2) { border-left-color: var(--fire); }
+.side li:not([class]):nth-child(3n)     { border-left-color: var(--grass); }
+.side li:not([class]) + li { margin-top: 6px; }
+
+/* 6. Центральна частина: текст */
+.content {
+  padding: 34px 40px 40px;
+  border-radius: 22px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+}
+.content h1 {
+  margin: 0 0 14px;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  line-height: 1.1;
+  color: var(--heading);
+}
+.content h2 {
+  margin: 2em 0 0.5em;
+  padding-bottom: 0.3em;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  color: var(--heading);
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--water), var(--fire) 55%, transparent) 1;
+}
+.content p, .content li { max-width: 68ch; }
+.content p { margin: 0 0 1em; }
+.content ul, .content ol { padding-left: 1.4em; }
+.content li + li { margin-top: 0.3em; }
+.content li::marker { color: var(--water); }
+.content b { color: #fff; }
+.content i { color: var(--text-soft); }
+
+a { color: #86e7f4; text-underline-offset: 3px; }
+a:hover { color: #c4f6fc; }
+a:focus-visible {
+  outline: 3px solid var(--water);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* 7. Стартери: три картки в ряд, у кожної свій колір */
+.starters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+  margin: 22px 0 8px;
+}
+.starter {
+  margin: 0;
+  text-align: center;
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+  box-shadow: 0 0 34px color-mix(in srgb, var(--c) 22%, transparent);
+}
+.starter-water { --c: var(--water); }
+.starter-fire  { --c: var(--fire); }
+.starter-grass { --c: var(--grass); }
+.starter .art {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--c) 38%, transparent), transparent 68%);
+}
+/* картинки мають великі пусті поля — підрізаємо їх через позиціювання */
+.starter .art img {
+  position: absolute;
+  width: 114.2%;
+  height: auto;
+  left: -3.1%;
+  top: -19.5%;
+}
+.starter figcaption {
+  padding: 4px 10px 16px;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.45rem;
+  color: var(--c);
+}
+
+/* 8. Стихії: іконки, список, тайп-чарт */
+.type-art {
+  margin: 18px 0 24px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--panel-edge);
+  text-align: center;
+}
+.type-art img { max-width: 100%; height: auto; }
+
+.type-list {
+  columns: 2 260px;
+  column-gap: 32px;
+  list-style: none;
+  padding: 0 !important;
+}
+.type-list li {
+  max-width: none;
+  break-inside: avoid;
+  padding-left: 26px;
+  position: relative;
+}
+.type-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
+}
+
+/* кольори стихій з вашої таблиці */
+.t-fire     { --c: #ff0000; --on: #fff; }
+.t-water    { --c: #2f5597; --on: #fff; }
+.t-grass    { --c: #70ad47; --on: #0d1b10; }
+.t-earth    { --c: #c00000; --on: #fff; }
+.t-electric { --c: #ffff00; --on: #1a1a00; }
+.t-dark     { --c: #000000; --on: #fff; }
+.t-light    { --c: #ffffff; --on: #111; }
+.t-fighting { --c: #ed7d31; --on: #1a0e04; }
+.t-metal    { --c: #ededed; --on: #111; }
+.t-ice      { --c: #d9e1f2; --on: #111; }
+.t-wind     { --c: #b4c7e7; --on: #0e1a2e; }
+.t-poison   { --c: #7030a0; --on: #fff; }
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 12px 0 18px;
+  border-radius: 16px;
+  border: 1px solid var(--panel-edge);
+}
+.chart {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.97rem;
+  line-height: 1.45;
+}
+.chart th, .chart td {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.chart thead th {
+  background: rgba(79, 211, 232, 0.14);
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 1rem;
+}
+.chart tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.03); }
+.chart tbody tr:last-child th, .chart tbody tr:last-child td { border-bottom: 0; }
+.chart tbody th {
+  position: sticky;
+  left: 0;
+  background-color: var(--c);
+  color: var(--on);
+  font-family: var(--font-head);
+  font-weight: 800;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.35);
+}
+
+/* 9. Нижній колонтитул */
+.site-footer {
+  padding: 18px 24px;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  border-top: 1px solid var(--panel-edge);
+}
+.site-footer p { margin: 0; }
+
+/* 10. Мобільна версія: усе в одну колонку, меню стає рядком кнопок */
+@media (max-width: 960px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "nav" "main" "left" "right" "foot";
+  }
+  .content { padding: 26px 22px 30px; }
+  .site-header { padding: 20px 22px; }
+  .logo { width: 44px; height: 54px; }
+}
+
+/* повага до налаштувань «зменшити рух» */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

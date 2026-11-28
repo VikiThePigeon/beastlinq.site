@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стихії — BeastLinq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+<header class="site-header">
+<span class="logo" aria-hidden="true"></span>
+<div>
+<p class="brand">Beast Linq</p>
+<p class="tagline">Лови бістів. Тренуй команду. Стань легендою.</p>
+</div>
+</header>
+<nav class="main-nav" aria-label="Головне меню">
+<ul>
+<li><a href="index.html">Головна</a></li>
+<li><a href="game.html">Про гру</a></li>
+<li><a href="universe.html">Всесвіт</a></li>
+<li><a href="catching.html">Ловля бістів</a></li>
+<li><a href="starters.html">Стартери</a></li>
+<li><a href="elements.html" aria-current="page">Стихії</a></li>
+</ul>
+</nav>
+<aside class="side side-left">
+<h3>Швидкі факти</h3>
+<ul>
+<li>12 стихій</li>
+<li>3 стартери</li>
+<li>До 6 бістів у команді</li>
+<li>Пошагові бої</li>
+<li>Ловля через кристал душі</li>
+</ul>
+</aside>
+<main class="content">
+<h1>Стихії</h1>
+<p>У грі 12 стихій.</p>
+<figure class="type-art"><img src="type symbols.png" alt="Іконки 12 стихій" width="600"></figure>
+<ul class="type-list">
+<li class="t-fire"><b>Fire</b> — вогонь.</li>
+<li class="t-water"><b>Water</b> — вода.</li>
+<li class="t-grass"><b>Grass</b> — трава.</li>
+<li class="t-light"><b>Light</b> — світло.</li>
+<li class="t-dark"><b>Dark</b> — темрява.</li>
+<li class="t-fighting"><b>Fighting</b> — бойовий.</li>
+<li class="t-earth"><b>Earth</b> — земля.</li>
+<li class="t-wind"><b>Wind</b> — вітер.</li>
+<li class="t-ice"><b>Ice</b> — лід.</li>
+<li class="t-electric"><b>Electric</b> — електрика.</li>
+<li class="t-poison"><b>Poison</b> — отрута.</li>
+<li class="t-metal"><b>Metal</b> — метал.</li>
+</ul>
+<h2>Тайп-чарт</h2>
+<div class="table-wrap">
+<table class="chart">
+<thead>
+<tr><th scope="col">Стихія</th><th scope="col">Слабка проти (weak)</th><th scope="col">Стійка до (res)</th><th scope="col">Імунітет (null)</th><th scope="col">Сильна проти</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row" class="t-fire">Fire</th><td>water, earth, wind</td><td>grass, ice</td><td>-</td><td>grass, metal, poison, ice</td></tr>
+<tr><th scope="row" class="t-water">Water</th><td>grass, electric, ice</td><td>wind, fire</td><td>-</td><td>fire, earth, poison</td></tr>
+<tr><th scope="row" class="t-grass">Grass</th><td>ice, wind, fire</td><td>water, electric, grass, earth</td><td>-</td><td>water, earth, poison</td></tr>
+<tr><th scope="row" class="t-earth">Earth</th><td>water, grass, ice</td><td>wind, fire</td><td>electric</td><td>electric, fire, metal</td></tr>
+<tr><th scope="row" class="t-electric">Electric</th><td>metal, earth</td><td>water</td><td>-</td><td>water, wind</td></tr>
+<tr><th scope="row" class="t-dark">Dark</th><td>light, fighting</td><td>poison</td><td>-</td><td>light, poison</td></tr>
+<tr><th scope="row" class="t-light">Light</th><td>dark, poison</td><td>fighting</td><td>-</td><td>dark, fighting</td></tr>
+<tr><th scope="row" class="t-fighting">Fighting</th><td>light, wind, poison</td><td>dark, metal</td><td>-</td><td>dark, metal, ice</td></tr>
+<tr><th scope="row" class="t-metal">Metal</th><td>fighting, fire, earth</td><td>wind, electric</td><td>poison</td><td>electric, wind</td></tr>
+<tr><th scope="row" class="t-ice">Ice</th><td>fire, fighting, poison</td><td>wind, grass, water</td><td>-</td><td>water, grass, earth</td></tr>
+<tr><th scope="row" class="t-wind">Wind</th><td>electric, metal, some earth moves</td><td>fighting</td><td>some earth moves</td><td>fire, grass, fighting</td></tr>
+<tr><th scope="row" class="t-poison">Poison</th><td>fire, water, grass, dark</td><td>light</td><td>-</td><td>light, fighting, poison</td></tr>
+</tbody>
+</table>
+</div>
+<p><i>Таблиця — чернетка балансу, її можна змінювати.</i></p>
+</main>
+<aside class="side side-right">
+<h3>Стартери</h3>
+<ul class="mini-starters">
+<li class="starter-water"><a href="starters.html">Drippy</a></li>
+<li class="starter-fire"><a href="starters.html">Flaminny</a></li>
+<li class="starter-grass"><a href="starters.html">Mossling</a></li>
+</ul>
+</aside>
+<footer class="site-footer">
+<p>Beast Linq — фан-гра. Не пов’язана з офіційними іграми.</p>
+</footer>
+</div>
+</body>
+</html>
