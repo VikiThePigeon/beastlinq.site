@@ -348,3 +348,210 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* ============ Сторінка «Симулятор ловлі» ============ */
+.arena {
+  position: relative;
+  height: 340px;
+  margin: 18px 0;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--panel-edge);
+  background:
+    radial-gradient(520px 240px at 72% 28%, rgba(79, 211, 232, 0.2), transparent 70%),
+    linear-gradient(#0f2238 0 64%, #17382f 64%);
+}
+.crystal-wrap {
+  position: absolute;
+  left: 9%;
+  bottom: 64px;
+  width: 40px;
+  height: 52px;
+  z-index: 3;
+  --glow: 0px;
+  filter: drop-shadow(0 0 var(--glow) rgba(120, 235, 255, 0.95));
+  transition: filter 0.3s, opacity 0.2s;
+}
+.crystal-wrap.broken { opacity: 0; }
+.crystal {
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(50% 0, 100% 32%, 82% 100%, 18% 100%, 0 32%);
+  background: linear-gradient(135deg, #d7fbff 0%, #43cde3 45%, #0b7f99 100%);
+}
+.crystal.rub { animation: rub 0.4s ease-in-out; }
+@keyframes rub {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-14deg) scale(1.12); }
+  75% { transform: rotate(14deg) scale(1.12); }
+}
+
+.beast {
+  position: absolute;
+  right: 10%;
+  bottom: 36px;
+  width: 190px;
+  height: 190px;
+  z-index: 2;
+  transition: transform 0.7s ease-in, opacity 0.7s;
+}
+.beast.caught { transform: scale(0); opacity: 0; }
+.beast-body { position: absolute; inset: 0; overflow: hidden; }
+.beast-body img {
+  position: absolute;
+  width: 114.2%;
+  height: auto;
+  left: -3.1%;
+  top: -19.5%;
+}
+.beast.flash::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #ffffff, rgba(255, 255, 255, 0) 65%);
+  animation: flash 0.5s ease-out;
+}
+@keyframes flash {
+  from { opacity: 1; transform: scale(0.3); }
+  to   { opacity: 0; transform: scale(1.2); }
+}
+.shard {
+  position: absolute;
+  width: 10px;
+  height: 14px;
+  z-index: 4;
+  background: #43cde3;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transition: transform 0.8s ease-out, opacity 0.8s;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 18px;
+}
+.btn {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 14px;
+  background-color: #1f7f93;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.btn:hover:not(:disabled)  { background-color: #28a0b8; }
+.btn:active:not(:disabled) { background-color: var(--fire); }
+.btn:focus-visible { outline: 3px solid var(--water); outline-offset: 3px; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-ghost { background-color: rgba(255, 255, 255, 0.1); }
+.btn[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--water); }
+
+.status { display: flex; flex-wrap: wrap; gap: 8px 26px; color: var(--text-soft); }
+.status b { color: #fff; }
+.log {
+  min-height: 3.4em;
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--water);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0 12px 12px 0;
+}
+@media (max-width: 560px) {
+  .arena { height: 300px; }
+  .beast { width: 140px; height: 140px; }
+  .crystal-wrap { left: 6%; }
+}
+
+/* ============ Сторінка «Симулятор бою» ============ */
+.arena.battle { height: 410px; }
+.battle .crystal-wrap { left: 36%; bottom: 72px; }
+#wild-beast   { right: 9%; top: 46px; bottom: auto; }
+#player-beast { left: 7%; bottom: 20px; right: auto; }
+.beast-body.mirror img { left: -11.1%; transform: scaleX(-1); }
+
+.plate {
+  position: absolute;
+  z-index: 5;
+  min-width: 190px;
+  padding: 9px 14px 11px;
+  border-radius: 14px;
+  background: rgba(8, 18, 30, 0.86);
+  border: 1px solid var(--panel-edge);
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+#wild-plate   { left: 4%; top: 18px; }
+#player-plate { right: 4%; bottom: 18px; }
+.plate b { font-family: var(--font-head); }
+.plate .hp-num { color: var(--text-soft); font-size: 0.85rem; }
+.hp {
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.14);
+}
+.hp > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #3fbf35;
+  transition: width 0.5s, background-color 0.3s;
+}
+.hp > span[data-level="mid"] { background: #e8c53a; }
+.hp > span[data-level="low"] { background: #e2402f; }
+
+.lunge-r { animation: lungeR 0.46s ease-in-out; }
+.lunge-l { animation: lungeL 0.46s ease-in-out; }
+@keyframes lungeR { 50% { transform: translateX(80px); } }
+@keyframes lungeL { 50% { transform: translateX(-80px); } }
+.hit { animation: hit 0.4s; }
+@keyframes hit {
+  0%, 100% { transform: translateX(0); filter: none; }
+  20% { transform: translateX(-10px); filter: brightness(2.3); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-6px); filter: brightness(1.6); }
+  80% { transform: translateX(6px); }
+}
+.beast.fainted { transform: translateY(46px) rotate(-70deg); opacity: 0; }
+
+.dmg {
+  position: absolute;
+  z-index: 6;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.7rem;
+  color: #fff;
+  text-shadow: 0 2px 6px #000;
+  pointer-events: none;
+  animation: floatUp 0.95s ease-out forwards;
+}
+.dmg.crit { color: #ffd23f; font-size: 2.1rem; }
+.dmg.heal { color: #6ff08a; }
+.dmg.miss { color: #cdd9e4; font-size: 1.3rem; }
+@keyframes floatUp {
+  from { transform: translate(-50%, 0); opacity: 1; }
+  to   { transform: translate(-50%, -64px); opacity: 0; }
+}
+
+.battle-log { list-style: none; margin: 12px 0; padding: 0 !important; }
+.battle-log li {
+  max-width: none !important;
+  padding: 6px 12px;
+  color: var(--text-soft);
+  border-left: 3px solid rgba(255, 255, 255, 0.12);
+}
+.battle-log li.latest { color: #fff; border-left-color: var(--water); background: rgba(255, 255, 255, 0.05); }
+
+@media (max-width: 560px) {
+  .arena.battle { height: 440px; }
+  .plate { min-width: 150px; padding: 7px 10px 9px; }
+  #wild-beast { top: 80px; }
+  #wild-plate { top: 10px; left: 3%; }
+  #player-plate { right: 3%; }
+}
