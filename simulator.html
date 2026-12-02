@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Симулятор ловлі — Beast Linq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="page">
+<header class="site-header">
+<span class="logo" aria-hidden="true"></span>
+<div>
+<p class="brand">Beast Linq</p>
+<p class="tagline">Лови бістів. Тренуй команду. Стань легендою.</p>
+</div>
+</header>
+<nav class="main-nav" aria-label="Головне меню">
+<ul>
+<li><a href="index.html">Головна</a></li>
+<li><a href="game.html">Про гру</a></li>
+<li><a href="universe.html">Всесвіт</a></li>
+<li><a href="catching.html">Ловля бістів</a></li>
+<li><a href="starters.html">Стартери</a></li>
+<li><a href="elements.html">Стихії</a></li>
+<li><a href="simulator.html" aria-current="page">Симулятор ловлі</a></li>
+<li><a href="battle.html">Симулятор бою</a></li>
+</ul>
+</nav>
+<aside class="side side-left">
+<h3>Швидкі факти</h3>
+<ul>
+<li>12 стихій</li>
+<li>3 стартери</li>
+<li>До 6 бістів у команді</li>
+<li>Пошагові бої</li>
+<li>Ловля через кристал душі</li>
+</ul>
+</aside>
+<main class="content">
+<h1>Симулятор ловлі</h1>
+<p>Спробуй зловити біста за правилами гри: потри кристал, кинь його в бік біста і подивись, чи вбере він світло. Якщо ні — кристал зламається.</p>
+<div class="arena" id="arena">
+<div class="crystal-wrap" id="crystal-wrap"><div class="crystal" id="crystal"></div></div>
+<div class="beast" id="beast">
+<div class="beast-body" id="beast-body"><img id="beast-img" src="drippy.png" alt="Drippy"></div>
+</div>
+</div>
+<div class="controls" role="group" aria-label="Керування ловлею">
+<button type="button" class="btn" id="btn-rub">Потерти кристал</button>
+<button type="button" class="btn" id="btn-throw">Кинути кристал</button>
+<button type="button" class="btn btn-ghost" id="btn-reset">Новий кристал</button>
+</div>
+<div class="controls" role="group" aria-label="Вибір біста">
+<button type="button" class="btn btn-ghost" data-beast="drippy" aria-pressed="true">Drippy</button>
+<button type="button" class="btn btn-ghost" data-beast="flaminny" aria-pressed="false">Flaminny</button>
+<button type="button" class="btn btn-ghost" data-beast="mossling" aria-pressed="false">Mossling</button>
+<button type="button" class="btn btn-ghost" id="btn-idle" aria-pressed="false">Зупинити рух біста</button>
+</div>
+<div class="status">
+<span>Сяйво кристала: <b id="charge">0 / 3</b></span>
+<span>Зловлено: <b id="caught">0</b></span>
+<span>Кристалів зламано: <b id="broken">0</b></span>
+</div>
+<p class="log" id="log" role="status" aria-live="polite">Потри кристал і кинь його в біста.</p>
+<p><i>Шанси в симуляторі — лише для демонстрації: що частіше трете кристал, то більший шанс.</i></p>
+</main>
+<aside class="side side-right">
+<h3>Стартери</h3>
+<ul class="mini-starters">
+<li class="starter-water"><a href="starters.html">Drippy</a></li>
+<li class="starter-fire"><a href="starters.html">Flaminny</a></li>
+<li class="starter-grass"><a href="starters.html">Mossling</a></li>
+</ul>
+</aside>
+<footer class="site-footer">
+<p>Beast Linq — фан-гра. Не пов’язана з офіційними іграми.</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Симулятор бою — Beast Linq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="battle.js" defer></script>
+</head>
+<body>
+<div class="page">
+<header class="site-header">
+<span class="logo" aria-hidden="true"></span>
+<div>
+<p class="brand">Beast Linq</p>
+<p class="tagline">Лови бістів. Тренуй команду. Стань легендою.</p>
+</div>
+</header>
+<nav class="main-nav" aria-label="Головне меню">
+<ul>
+<li><a href="index.html">Головна</a></li>
+<li><a href="game.html">Про гру</a></li>
+<li><a href="universe.html">Всесвіт</a></li>
+<li><a href="catching.html">Ловля бістів</a></li>
+<li><a href="starters.html">Стартери</a></li>
+<li><a href="elements.html">Стихії</a></li>
+<li><a href="simulator.html">Симулятор ловлі</a></li>
+<li><a href="battle.html" aria-current="page">Симулятор бою</a></li>
+</ul>
+</nav>
+<aside class="side side-left">
+<h3>Швидкі факти</h3>
+<ul>
+<li>12 стихій</li>
+<li>3 стартери</li>
+<li>До 6 бістів у команді</li>
+<li>Пошагові бої</li>
+<li>Ловля через кристал душі</li>
+</ul>
+</aside>
+<main class="content">
+<h1>Симулятор бою</h1>
+<p>Пошаговий бій з диким бістом. Бий його, лікуйся зіллям, а коли він ослабне — потри кристал і спробуй зловити. Стихії працюють за <a href="elements.html">тайп-чартом</a>: слабкість дає x2 шкоди, стійкість — x0,5.</p>
+<div class="arena battle" id="arena">
+<div class="plate" id="wild-plate"><b id="wild-name">Дикий біст</b><div class="hp"><span id="wild-bar" data-level="high"></span></div><span class="hp-num" id="wild-hp"></span></div>
+<div class="plate" id="player-plate"><b id="player-name">Твій біст</b><div class="hp"><span id="player-bar" data-level="high"></span></div><span class="hp-num" id="player-hp"></span></div>
+<div class="crystal-wrap" id="crystal-wrap"><div class="crystal"></div></div>
+<div class="beast" id="wild-beast"><div class="beast-body" id="wild-body"><img id="wild-img" src="flaminny.png" alt="Flaminny"></div></div>
+<div class="beast" id="player-beast"><div class="beast-body mirror" id="player-body"><img id="player-img" src="drippy.png" alt="Drippy"></div></div>
+</div>
+<div class="controls" role="group" aria-label="Дії в бою">
+<button type="button" class="btn" id="btn-hit">Удар</button>
+<button type="button" class="btn" id="btn-power">Потужний удар (70%)</button>
+<button type="button" class="btn" id="btn-potion">Зілля +25</button>
+<button type="button" class="btn" id="btn-rub">Потерти кристал</button>
+<button type="button" class="btn" id="btn-throw">Кинути кристал</button>
+</div>
+<div class="controls" role="group" aria-label="Вибір біста">
+<button type="button" class="btn btn-ghost" data-beast="drippy" aria-pressed="true">Drippy</button>
+<button type="button" class="btn btn-ghost" data-beast="flaminny" aria-pressed="false">Flaminny</button>
+<button type="button" class="btn btn-ghost" data-beast="mossling" aria-pressed="false">Mossling</button>
+<button type="button" class="btn btn-ghost" id="btn-again">Новий бій</button>
+</div>
+<div class="status">
+<span>Кристалів: <b id="st-crystals">3</b></span>
+<span>Зілль: <b id="st-potions">2</b></span>
+<span>Перемог: <b id="st-wins">0</b></span>
+<span>Зловлено: <b id="st-caught">0</b></span>
+</div>
+<ul class="battle-log" id="battle-log" role="status" aria-live="polite"></ul>
+<h2>Зловлені бісти</h2>
+<ul id="team"></ul>
+<p><i>Шанс зловити: від 20% (біст у повному здоров'ї) до 90% (майже без здоров'я). Усі числа — для демонстрації.</i></p>
+</main>
+<aside class="side side-right">
+<h3>Стартери</h3>
+<ul class="mini-starters">
+<li class="starter-water"><a href="starters.html">Drippy</a></li>
+<li class="starter-fire"><a href="starters.html">Flaminny</a></li>
+<li class="starter-grass"><a href="starters.html">Mossling</a></li>
+</ul>
+</aside>
+<footer class="site-footer">
+<p>Beast Linq — фан-гра. Не пов’язана з офіційними іграми.</p>
+</footer>
+</div>
+</body>
+</html>
